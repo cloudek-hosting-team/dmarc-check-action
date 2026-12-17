@@ -1,0 +1,18 @@
+name: Self-test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: dmarc
+        uses: ./
+        with:
+          domains: microsoft.com google.com
+          min-dmarc-policy: quarantine
+      - run: echo "result=${{ steps.dmarc.outputs.result }}"
