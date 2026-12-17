@@ -1,0 +1,42 @@
+name: "DMARC and SPF check"
+description: "Fail a workflow when a domain's SPF, DMARC or other email authentication records break. Read-only DNS checks."
+author: "Cloudek"
+branding:
+  icon: "mail"
+  color: "blue"
+inputs:
+  domains:
+    description: "Domains to check, separated by spaces, commas or new lines."
+    required: true
+  min-dmarc-policy:
+    description: "Weakest DMARC policy that passes: none, quarantine or reject."
+    required: false
+    default: "quarantine"
+  fail-on-warning:
+    description: "Also fail on warnings (for example ?all in SPF or no DMARC rua)."
+    required: false
+    default: "false"
+  dkim-selectors:
+    description: "DKIM selectors to check, separated by spaces or commas. Default: common selectors."
+    required: false
+    default: ""
+  resolver:
+    description: "DNS server IP to query."
+    required: false
+    default: "1.1.1.1"
+outputs:
+  result:
+    description: "pass or fail"
+    value: ${{ steps.check.outputs.result }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      run: python3 "${{ github.action_path }}/check.py"
+      env:
+        INPUT_DOMAINS: ${{ inputs.domains }}
+        INPUT_MIN_DMARC_POLICY: ${{ inputs.min-dmarc-policy }}
+        INPUT_FAIL_ON_WARNING: ${{ inputs.fail-on-warning }}
+        INPUT_DKIM_SELECTORS: ${{ inputs.dkim-selectors }}
+        INPUT_RESOLVER: ${{ inputs.resolver }}
