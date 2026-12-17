@@ -1,6 +1,6 @@
 name: "DMARC and SPF check"
 description: "Fail a workflow when a domain's SPF, DMARC or other email authentication records break. Read-only DNS checks."
-author: "Cloudek"
+author: "Cloudek Hosting"
 branding:
   icon: "mail"
   color: "blue"
